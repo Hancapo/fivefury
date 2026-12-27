@@ -57,15 +57,13 @@ def test_cutscene_track_samples_preserve_mapping_semantics() -> None:
     )
 
     assert samples.retained_count == 3
-    assert [sample.components for sample in samples] == pytest.approx(
-        [
-            (0.0, 2.0, 4.0),
-            (1.0, 3.0, 5.0),
-            (2.0, 4.0, 6.0),
-            (3.0, 5.0, 7.0),
-            (4.0, 6.0, 8.0),
-        ]
-    )
+    assert [sample.components for sample in samples] == [
+        pytest.approx((0.0, 2.0, 4.0)),
+        pytest.approx((1.0, 3.0, 5.0)),
+        pytest.approx((2.0, 4.0, 6.0)),
+        pytest.approx((3.0, 5.0, 7.0)),
+        pytest.approx((4.0, 6.0, 8.0)),
+    ]
 
 
 def test_cutscene_track_samples_compact_inactive_dense_ranges() -> None:

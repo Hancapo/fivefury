@@ -424,12 +424,12 @@ def test_ydr_vertex_decoder_preserves_second_colour_channel() -> None:
 
     decoded = _decode_vertices(vertex_bytes, 1, len(vertex_bytes), flags, types_value)
 
-    assert decoded["colours0"] == pytest.approx(
-        [(1.0, 128 / 255.0, 64 / 255.0, 32 / 255.0)]
-    )
-    assert decoded["colours1"] == pytest.approx(
-        [(7 / 255.0, 8 / 255.0, 9 / 255.0, 10 / 255.0)]
-    )
+    assert decoded["colours0"] == [
+        pytest.approx((1.0, 128 / 255.0, 64 / 255.0, 32 / 255.0))
+    ]
+    assert decoded["colours1"] == [
+        pytest.approx((7 / 255.0, 8 / 255.0, 9 / 255.0, 10 / 255.0))
+    ]
 
 
 def test_gamefilecache_parses_loose_ydr_as_renderable_model() -> None:
